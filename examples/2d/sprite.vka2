@@ -1,0 +1,26 @@
+module sprite;
+
+// Textured, tinted 2D sprites in pixel coordinates.
+// `Canvas` (size, time) and `to_ndc` are built in for .vka2 files.
+
+texture atlas;
+
+vertex sprite_vs(pos: vec2, uv: vec2, tint: vec4) -> (v_uv: vec2, v_tint: vec4) {
+    position = to_ndc(pos);   // in 2D, `position` takes a vec2
+    v_uv = uv;
+    v_tint = tint;
+}
+
+fragment sprite_fs(v_uv: vec2, v_tint: vec4) -> (color: vec4) {
+    let texel = sample(atlas, v_uv);
+    if texel.a < 0.01 {
+        discard;
+    }
+    color = texel * v_tint;
+}
+
+pipeline Sprite {
+    vertex: sprite_vs;
+    fragment: sprite_fs;
+    blend: alpha;
+}

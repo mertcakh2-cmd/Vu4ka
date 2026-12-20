@@ -1,0 +1,35 @@
+module lit_mesh;
+
+// Textured, Blinn-Phong lit mesh.
+// `Scene` (view, proj, cam_pos, time), `view_proj()` and `lambert()` are built in for .vkal files.
+
+uniform Model { world: mat4; }
+
+texture albedo;
+
+vertex mesh_vs(pos: vec3, normal: vec3, uv: vec2) -> (v_n: vec3, v_uv: vec2, v_world: vec3) {
+    let w = Model.world * vec4(pos, 1.0);
+    v_world = w.xyz;
+    v_n = mat3(Model.world) * normal;
+    v_uv = uv;
+    position = view_proj() * w;
+}
+
+fragment mesh_fs(v_n: vec3, v_uv: vec2, v_world: vec3) -> (color: vec4) {
+    let sun: vec3 = normalize(vec3(0.4, 1.0, 0.3));
+    let diffuse = lambert(v_n, sun);
+    let base = sample(albedo, v_uv).rgb;
+
+    let view_dir = normalize(Scene.cam_pos - v_world);
+    let half_v = normalize(sun + view_dir);
+    let spec = pow(max(dot(normalize(v_n), half_v), 0.0), 32.0);
+
+    color = vec4(base * (0.15 + 0.85 * diffuse) + vec3(spec) * 0.25, 1.0);
+}
+
+pipeline Mesh {
+    vertex: mesh_vs;
+    fragment: mesh_fs;
+    depth: true;
+    cull: back;
+}

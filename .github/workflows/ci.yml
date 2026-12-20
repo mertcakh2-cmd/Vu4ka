@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Install glslang
+        run: sudo apt-get update && sudo apt-get install -y glslang-tools
+      - name: Build every example to SPIR-V (validates the generated GLSL)
+        run: |
+          for f in examples/*/*.vka2 examples/*/*.vkal; do
+            python3 compiler/vkac.py build "$f" -o build --spv
+          done

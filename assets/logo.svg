@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Vu4ka logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101535"/>
+      <stop offset="1" stop-color="#1d0f3d"/>
+    </linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="right" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f472b6"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a5f3fc"/>
+      <stop offset="1" stop-color="#c4b5fd"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+
+  <!-- faint grid, like a viewport -->
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+    <path d="M64 16V240M128 16V240M192 16V240M16 64H240M16 128H240M16 192H240"/>
+  </g>
+
+  <!-- the V, built from three triangulated facets -->
+  <polygon points="44,52 94,52 128,152 104,208" fill="url(#left)"/>
+  <polygon points="212,52 162,52 128,152 152,208" fill="url(#right)"/>
+  <polygon points="128,152 152,208 104,208" fill="url(#base)"/>
+
+  <!-- wireframe edges -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2" stroke-linejoin="round">
+    <polygon points="44,52 94,52 128,152 104,208"/>
+    <polygon points="212,52 162,52 128,152 152,208"/>
+    <polygon points="128,152 152,208 104,208"/>
+    <line x1="94" y1="52" x2="104" y2="208" stroke-opacity="0.25"/>
+    <line x1="162" y1="52" x2="152" y2="208" stroke-opacity="0.25"/>
+  </g>
+
+  <!-- vertex dots -->
+  <g fill="#ffffff">
+    <circle cx="44" cy="52" r="4"/>
+    <circle cx="212" cy="52" r="4"/>
+    <circle cx="128" cy="152" r="4"/>
+    <circle cx="104" cy="208" r="4"/>
+    <circle cx="152" cy="208" r="4"/>
+  </g>
+
+  <!-- spark -->
+  <path d="M214 176 L220 196 L240 202 L220 208 L214 228 L208 208 L188 202 L208 196 Z" fill="#fde68a"/>
+</svg>

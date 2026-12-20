@@ -1,0 +1,4 @@
+#!/bin/sh
+# Launcher for the Vu4ka compiler. Works from any directory and through symlinks.
+here="$(dirname "$(readlink -f "$0")")"
+exec python3 "$here/../compiler/vkac.py" "$@"

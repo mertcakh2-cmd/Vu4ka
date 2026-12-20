@@ -1,0 +1,25 @@
+module sky;
+
+// Full-screen gradient sky. Draw with 3 vertices, no vertex buffer, depth off.
+
+const HORIZON: vec3 = vec3(0.95, 0.62, 0.38);
+const ZENITH: vec3 = vec3(0.10, 0.20, 0.55);
+
+vertex sky_vs() -> (v_uv: vec2) {
+    let uv: vec2 = vec2(f32((vertex_index << 1) & 2), f32(vertex_index & 2));
+    v_uv = uv;
+    position = vec4(uv * 2.0 - 1.0, 1.0, 1.0);
+}
+
+fragment sky_fs(v_uv: vec2) -> (color: vec4) {
+    let t: f32 = saturate(v_uv.y);
+    let drift = 0.03 * sin(Scene.time + v_uv.x * TAU);
+    color = vec4(mix(HORIZON, ZENITH, saturate(t + drift)), 1.0);
+}
+
+pipeline Sky {
+    vertex: sky_vs;
+    fragment: sky_fs;
+    depth: false;
+    cull: none;
+}
