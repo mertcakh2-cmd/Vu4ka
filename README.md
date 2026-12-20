@@ -123,6 +123,20 @@ bad.vka2:3:23: error: unknown type 'float' (try f32, i32, u32, bool, vec2..vec4,
                           ^
 ```
 
+### Docker, pip, and Termux
+
+| Where | How |
+|---|---|
+| **Termux** | Docker does not run on Termux (no daemon on Android). Use the native launcher `bin/vkac`, or `pip install .` (needs only `pkg install python`). For SPIR-V: `pkg install glslang`. |
+| **Any terminal with Docker/Podman** (Linux, macOS, Windows/WSL, servers, CI) | `docker run --rm -v "$PWD":/work ghcr.io/<you>/vu4ka build game.vkal -o build --spv` |
+| **Same, shorter** | `scripts/vkac-docker build game.vkal -o build --spv` (builds the image the first time, runs as your user) |
+| **pip** | `pip install .` then `vkac ...` |
+
+The image (`Dockerfile`) is Alpine + Python + glslang, so `--spv` works with nothing else installed.
+Every push to `main` publishes `ghcr.io/<you>/vu4ka` for `linux/amd64` and `linux/arm64` through
+`.github/workflows/docker.yml`. After the first publish, set the package to public in your GitHub
+profile under Packages so anyone can pull it.
+
 ### Using the output from an engine
 
 Every uniform and texture lives in descriptor set 0 at the binding printed in the header.

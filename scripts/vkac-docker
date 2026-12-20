@@ -1,0 +1,28 @@
+#!/bin/sh
+# Run vkac inside the Vu4ka container, from any terminal that has Docker or Podman.
+#
+#   scripts/vkac-docker build game.vkal -o build --spv
+#
+# Env: VU4KA_IMAGE  image to use (default: ghcr.io/<owner>/vu4ka if set, else local "vu4ka")
+#      VU4KA_ENGINE docker | podman (default: whichever is installed)
+set -eu
+
+IMAGE="${VU4KA_IMAGE:-vu4ka}"
+ENGINE="${VU4KA_ENGINE:-}"
+if [ -z "$ENGINE" ]; then
+  if command -v docker >/dev/null 2>&1; then ENGINE=docker
+  elif command -v podman >/dev/null 2>&1; then ENGINE=podman
+  else
+    echo "vkac-docker: neither docker nor podman found." >&2
+    echo "On Termux use the native launcher instead: bin/vkac (needs only python)." >&2
+    exit 127
+  fi
+fi
+
+# Build the image on first use when it is the local one and is missing.
+if [ "$IMAGE" = "vu4ka" ] && ! "$ENGINE" image inspect vu4ka >/dev/null 2>&1; then
+  here="$(dirname "$(readlink -f "$0")")"
+  "$ENGINE" build -t vu4ka "$here/.." >&2
+fi
+
+exec "$ENGINE" run --rm -v "$PWD":/work -u "$(id -u):$(id -g)" "$IMAGE" "$@"

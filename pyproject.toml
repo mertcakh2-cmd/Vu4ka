@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vu4ka"
+version = "0.1.0"
+description = "Vu4ka: a modern Vulkan-style graphics language (.vka2 2D, .vkal 3D) and its compiler vkac"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+keywords = ["vulkan", "opengl", "shader", "glsl", "spir-v", "compiler", "gamedev"]
+
+[project.scripts]
+vkac = "vkac:main"
+
+[tool.setuptools]
+py-modules = ["vkac"]
+
+[tool.setuptools.package-dir]
+"" = "compiler"

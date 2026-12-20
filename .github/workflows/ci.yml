@@ -21,3 +21,11 @@ jobs:
           for f in examples/*/*.vka2 examples/*/*.vkal; do
             python3 compiler/vkac.py build "$f" -o build --spv
           done
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image and compile an example with it
+        run: |
+          docker build -t vu4ka .
+          docker run --rm -v "$PWD":/work vu4ka build examples/3d/lit_mesh.vkal -o /tmp/out --spv
