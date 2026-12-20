@@ -96,7 +96,7 @@ your code uses them, so they never cost you a binding you did not ask for.
 Needs Python 3.8+ (Termux: `pkg install python`).
 
 ```sh
-git clone https://github.com/<you>/Vu4ka && cd Vu4ka
+git clone https://github.com/mertcakh2-cmd/Vu4ka && cd Vu4ka
 export PATH="$PWD/bin:$PATH"          # or run: python3 compiler/vkac.py ...
 
 vkac new 2d hello                     # creates hello.vka2
